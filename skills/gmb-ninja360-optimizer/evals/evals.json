@@ -1,0 +1,27 @@
+[
+  {
+    "id": "full_profile_no_360",
+    "input": "Audit this GMB export: full profile with 10 flat photos, no 360s, no videos, no review responses.",
+    "expected_assertions": [
+      {"field":"profile_basics.phone","should_exist":true},
+      {"field":"media.360_present","should_be":false},
+      {"field":"engagement.review_response_within_30_days","should_be":false}
+    ]
+  },
+  {
+    "id": "minimal_profile_missing_phone",
+    "input": "Audit this GMB export: missing phone and hours, 1 exterior photo.",
+    "expected_assertions": [
+      {"field":"profile_basics.phone","should_exist":false},
+      {"field":"profile_basics.hours","should_exist":false}
+    ]
+  },
+  {
+    "id": "lowres_360",
+    "input": "Audit this GMB export: 360 tour present but 2000x1000 resolution and missing GPS metadata.",
+    "expected_assertions": [
+      {"field":"media.360_resolution","min_pixels":4000},
+      {"field":"media.360_gps","should_exist":true}
+    ]
+  }
+]
